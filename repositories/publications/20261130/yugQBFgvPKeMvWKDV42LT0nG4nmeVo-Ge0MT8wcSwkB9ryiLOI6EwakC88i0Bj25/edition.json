@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sourceDate": "20261130",
+  "builtAt": "2026-12-01T04:55:03.144Z",
+  "copyPath": "copy.json",
+  "coverPath": "cover.png",
+  "coverSha256": "1d57ba657ed20f10104ee0556dc203d59093c1fcff280b7e6c2a09dbcc8e3ad7",
+  "articles": [
+    {
+      "order": 1,
+      "kind": "featured",
+      "title": "arXiv Agent 与大模型研究简报｜2026-11-30｜精选",
+      "path": "articles/01-featured.md",
+      "paperIds": [
+        "2611.35443",
+        "2611.36802",
+        "2611.35455",
+        "2611.35150",
+        "2611.35510",
+        "2611.35886"
+      ],
+      "sha256": "2ebf198cd6fa5a37d491ee9fe1fba8c29cbc9fdfc5c0a879e69366c40b86bdce",
+      "renderedCharacters": 15791
+    },
+    {
+      "order": 2,
+      "kind": "overview",
+      "title": "arXiv Agent 与大模型研究简报｜2026-11-30｜入选论文全览",
+      "path": "articles/02-overview.md",
+      "paperIds": [
+        "2611.35443",
+        "2611.36802",
+        "2611.34958",
+        "2611.35621",
+        "2611.35688",
+        "2611.36322",
+        "2611.35600",
+        "2611.35411",
+        "2611.35455",
+        "2611.35414",
+        "2611.35569",
+        "2611.35156",
+        "2611.35150",
+        "2611.35510",
+        "2611.35886",
+        "2611.37957"
+      ],
+      "sha256": "e97fa786143e96f2bee5c5f195986b2806a78f5a74a4e32873a9a91f007de847",
+      "renderedCharacters": 15802
+    }
+  ],
+  "fingerprint": "8ff3fe051d59c2a292b0d157c74aa6776849bb1109e087a8ddb4a7fc559ab4cc",
+  "measuredAt": "2026-12-01T04:55:06.393Z"
+}
