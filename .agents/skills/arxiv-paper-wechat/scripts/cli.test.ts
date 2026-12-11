@@ -409,6 +409,8 @@ test("budget preserves themes when they fit and splits oversized themes only bet
 test("catchup reads abstracts from current mathjax paragraphs", () => {
   const html = `<h1>Catchup results for Artificial Intelligence on Fri, 04 Sep 2026</h1><dl id="articles"><h3>New submissions</h3><dt><a href="/abs/2609.00001">paper</a></dt><dd><div class="meta"><div class="list-title">Title: Agent</div><p class="mathjax">A tool &amp; memory method.</p></div></dd></dl>`;
   expect(parseCatchupPage(html, "cs.AI", "20260904").papers[0].abstract).toBe("A tool & memory method.");
+  const withoutAbstract = html.replace('<p class="mathjax">A tool &amp; memory method.</p>', "");
+  expect(() => parseCatchupPage(withoutAbstract, "cs.AI", "20260904")).toThrow("missing abstracts");
 });
 
 test("screening requires abstracts and unique relevance ranks", () => {

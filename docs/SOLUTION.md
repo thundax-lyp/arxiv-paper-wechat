@@ -125,7 +125,7 @@ arxiv-paper-wechat edition publish --date 20260911
 
 ## 列表抓取
 
-`papers crawl` 抓取指定精确日期的三个版面，解析论文元数据和真实 PDF 地址，并按基础 arXiv ID 去重。数据来自 arXiv 官方 `/catchup/<category>/YYYY-MM-DD` Web 页面：只纳入 New submissions。Cross submissions 是既有论文在当天新增分类，Replacements 是已有论文更新，均不作为每日新稿。该页面一次返回当天完整批次，无需依赖 `recent` 页面或用论文提交日期推断发布批次。
+`papers crawl` 抓取指定精确日期的三个版面，解析论文元数据和真实 PDF 地址，并按基础 arXiv ID 去重。数据来自 arXiv 官方 `/catchup/<category>/YYYY-MM-DD` Web 页面：只纳入 New submissions。Cross submissions 是既有论文在当天新增分类，Replacements 是已有论文更新，均不作为每日新稿。CLI 使用系统 `curl` 请求该页面的 `?abs=True` 视图，省略页码参数，并在新稿摘要缺失时拒绝写入列表。该页面一次返回当天完整批次，无需依赖 `recent` 页面或用论文提交日期推断发布批次。
 
 - 不保存 HTML；解析失败时保留错误信息但不产生正式列表。
 - 只有所有版面均成功后，才原子写入 `list.json`。

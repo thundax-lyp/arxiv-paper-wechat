@@ -35,7 +35,7 @@ npx -y bun "$CLI" papers ingest --date 20260911
 npx -y bun "$CLI" papers status --date 20260911
 ```
 
-`crawl` 从 arXiv `/catchup/<category>/YYYY-MM-DD` Web 页面只读取 New submissions。Cross submissions 仅表示既有论文在当天新增分类，Replacements 是已有论文更新，二者都不属于本项目的每日新稿。三个版面全部成功后原子写入 `list.json`。零篇列表同样写入并返回 `empty`；页面不可用返回 `unavailable`，解析或网络失败返回 `failed`。`crawl --refresh` 才会刷新已有列表。仍不使用 arXiv API、不缓存 HTML。旧式 ID（如 `cs/0609111`）在文件名中编码为 `cs__0609111`，JSON 内保留原 ID。下载以 `.pdf.part` 续传；转换抓取官方 `/html/<versioned-id>` 后直接原子写入 Markdown。HTML 缺失或无正文时，在列表的 `content` 字段记为 `unavailable` 并跳过，绝不使用 PDF/MinerU 兜底。
+`crawl` 从 arXiv `/catchup/<category>/YYYY-MM-DD` Web 页面的 `?abs=True` 视图读取 New submissions。CLI 使用系统 `curl` 请求该视图，省略页码参数；新稿缺少摘要时抓取失败。Cross submissions 仅表示既有论文在当天新增分类，Replacements 是已有论文更新，二者都不属于本项目的每日新稿。三个版面全部成功后原子写入 `list.json`。零篇列表同样写入并返回 `empty`；页面不可用返回 `unavailable`，解析或网络失败返回 `failed`。`crawl --refresh` 才会刷新已有列表。仍不使用 arXiv API、不缓存 HTML。旧式 ID（如 `cs/0609111`）在文件名中编码为 `cs__0609111`，JSON 内保留原 ID。下载以 `.pdf.part` 续传；转换抓取官方 `/html/<versioned-id>` 后直接原子写入 Markdown。HTML 缺失或无正文时，在列表的 `content` 字段记为 `unavailable` 并跳过，绝不使用 PDF/MinerU 兜底。
 
 ## 标题与摘要粗筛及 list.json
 

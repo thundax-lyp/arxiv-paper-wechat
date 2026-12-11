@@ -134,7 +134,11 @@ export function parseCatchupPage(html: string, category: string, sourceDate: str
     && parsedHeading.toISOString().slice(0, 10).replaceAll("-", "") === sourceDate);
   if (!hasDate) return { papers: [], hasDate: false };
   const newSubmissions = html.match(/<dl[^>]+id=["']articles["'][^>]*>\s*<h3[^>]*>\s*New submissions\b[^<]*<\/h3>([\s\S]*?)<\/dl>/i)?.[1] ?? "";
-  return { papers: parsePaperBlocks(newSubmissions, category, sourceDate), hasDate: true };
+  const papers = parsePaperBlocks(newSubmissions, category, sourceDate);
+  if (papers.some((paper) => !paper.abstract)) {
+    throw new Error(`arXiv Catchup page missing abstracts for ${category} on ${displayDay(sourceDate)}`);
+  }
+  return { papers, hasDate: true };
 }
 
 export function paperFileStem(arxivId: string): string {
@@ -235,14 +239,14 @@ async function fetchRetry(config: AppConfig, url: string, init?: RequestInit): P
 async function crawlCatchup(config: AppConfig, paths: DayPaths): Promise<Paper[]> {
   const collected: Paper[] = [];
   for (const category of config.categories) {
-    const url = `https://arxiv.org/catchup/${encodeURIComponent(category)}/${displayDay(paths.key)}?abs=True&page=1`;
-    let response: Response;
-    try { response = await fetchRetry(config, url); }
-    catch (error) {
-      if (/\b400\b|\b404\b/.test(String(error))) throw new CrawlDateError("unavailable", `arXiv Catchup page unavailable: ${url}`);
-      throw error;
+    const url = `https://arxiv.org/catchup/${encodeURIComponent(category)}/${displayDay(paths.key)}?abs=True`;
+    const result = await Bun.$`curl --silent --show-error --location --fail --max-time 60 --retry ${config.maxRetries - 1} ${url}`.quiet().nothrow();
+    if (result.exitCode !== 0) {
+      const error = result.stderr.toString().trim();
+      if (/\b400\b|\b404\b/.test(error)) throw new CrawlDateError("unavailable", `arXiv Catchup page unavailable: ${url}`);
+      throw new Error(`Failed to fetch ${url}: ${error}`);
     }
-    const parsed = parseCatchupPage(await response.text(), category, paths.key);
+    const parsed = parseCatchupPage(result.text(), category, paths.key);
     if (!parsed.hasDate) throw new Error(`Catchup page date mismatch for ${category}: ${displayDay(paths.key)}`);
     collected.push(...parsed.papers);
   }

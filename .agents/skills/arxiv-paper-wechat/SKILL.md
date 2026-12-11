@@ -51,7 +51,7 @@ npx -y bun "$CLI" publication next-date
 
 - 不使用 arXiv API，不缓存 HTML，不写入旧 `runs/`。
 - 候选日期无论文时只可由 Skill 向后查找，跳过周末，且绝不能超过上海时区的当天日期；CLI 不负责选择日期。
-- 抓取使用 arXiv 精确日期 Catchup Web 页面，只纳入 New submissions；Cross submissions 是旧稿新增分类，不作为每日新稿，Replacements 也不纳入。不得把页面不可用误判为空稿。
+- CLI 使用系统 `curl` 抓取 arXiv 精确日期 Catchup Web 页面的摘要视图，只纳入 New submissions；Cross submissions 是旧稿新增分类，不作为每日新稿，Replacements 也不纳入。不得把页面不可用误判为空稿。
 - 三个版面全部成功后原子写入当天 `list.json`；即使论文数为零也写入，作为该精确日期已完成检查的标志。粗筛结果也只能由 `screening commit` 原子写回该文件。
 - PDF 下载、转换和正式编辑都只处理标记为 `download` 的论文；每篇 `skip` 必须在 `list.json` 中保留具体原因。
 - 不清理历史 PDF。清理由显式调用的 `cleanup-paper-pdfs` Skill 独立完成。
